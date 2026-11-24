@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <WiFi.h>
 #include "tof_sensors.h"
+#include "tof_espnow.h"
 
 void setup() {
     Serial.begin(115200);
@@ -14,12 +15,14 @@ void setup() {
     Serial.printf("ESP32 MAC: %s\n", WiFi.macAddress().c_str());
 
     initSensors();
+    initTofEspNow();   // send readings to TOF_RECV_ESP32_MAC (tof_macs.h)
 }
 
 void loop() {
-    printReadings();
+    //printReadings();
+    sendReadingsEspNow(true);   // true = also print the readings; false = send only
     //Serial.printf("ESP32 MAC: %s\n", WiFi.macAddress().c_str());
-    delay(20);
+    delay(10);
 }
 
 

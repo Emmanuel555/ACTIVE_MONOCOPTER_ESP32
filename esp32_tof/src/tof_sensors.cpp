@@ -132,6 +132,22 @@ void buildPacket(uint8_t out[TOF_PACKET_SIZE]) {
     }
 }
 
+// Prints an already-built packet in the printReadings() format, so the
+// printed values are exactly the ones that were sent (no second sweep).
+void printPacket(const uint8_t pkt[TOF_PACKET_SIZE]) {
+    uint32_t t = (uint32_t)pkt[1]
+               | ((uint32_t)pkt[2] << 8)
+               | ((uint32_t)pkt[3] << 16)
+               | ((uint32_t)pkt[4] << 24);
+
+    Serial.printf("t=%lu ms", (unsigned long)t);
+    for (int i = 0; i < TOF_NUM_SENSORS; i++) {
+        int16_t v = (int16_t)(pkt[5 + 2 * i] | (pkt[6 + 2 * i] << 8));
+        Serial.printf("  s%d: %d", i, v);
+    }
+    Serial.println();
+}
+
 // Note: Serial1 must be started (Serial1.begin(...)) before calling this.
 void sendReadingsSerial1() {
     uint8_t pkt[TOF_PACKET_SIZE];

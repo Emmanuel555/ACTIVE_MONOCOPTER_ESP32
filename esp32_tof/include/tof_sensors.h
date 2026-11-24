@@ -45,4 +45,5 @@ void printHeader();                 // time_ms,s0_mm,s1_mm,s2_mm,s3_mm,s4_mm
 void printSweep();                  // CSV: time_ms,s0,s1,s2,s3,s4
 void printReadings();               // t=1523 ms  s0: 87  s1: 92 ...
 void buildPacket(uint8_t out[TOF_PACKET_SIZE]);  // one sweep -> 15-byte packet
+void printPacket(const uint8_t pkt[TOF_PACKET_SIZE]);  // same line as printReadings(), from a packet
 void sendReadingsSerial1();         // buildPacket() + Serial1.write()
