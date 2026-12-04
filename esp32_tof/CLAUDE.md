@@ -19,13 +19,14 @@ Keep it simple and readable: this is for bench testing and noise characterisatio
   - SDA rail -> all sensor SDA, XIAO D4 (GPIO5, default SDA)
   - SCL rail -> all sensor SCL, XIAO D5 (GPIO6, default SCL)
 - Individual SHUT wires (one per sensor, NOT shared):
-  - s0 -> D0 (GPIO1), s1 -> D1 (GPIO2), s2 -> D3 (GPIO4),
-    s3 -> D8 (GPIO7), s4 -> D9 (GPIO8)
-  - D2 (GPIO3) is skipped because it is an ESP32-S3 strapping pin.
-  - D6/D7 (GPIO43/44, hardware UART TX/RX) are left free for a future serial
-    link to the Teensy.
-  - D8-D10 are also the SPI pins. If the microSD add-on is used later, move
-    s3/s4 to other pins.
+  - s0 -> D0 (GPIO1), s1 -> D1 (GPIO2), s2 -> D2 (GPIO3),
+    s3 -> D3 (GPIO4), s4 -> D6 (GPIO43)
+  - D2 (GPIO3) is an ESP32-S3 strapping pin; OK as a SHUT output, but nothing
+    on it should force the level during reset.
+  - D6/D7 are no longer free for a Teensy UART link (D6 = s4 SHUT, D7 = servo).
+- Servo PWM outputs: servo 1 -> D8 (GPIO7), servo 2 -> D7 (GPIO44).
+  (`SERVO1_PIN`, `SERVO2_PIN` in `tof_sensors.h`.) D8 is also SPI SCK, so
+  move it if the microSD add-on is used later.
 - INT pins unconnected.
 - All sensors power up at the same default I2C address 0x29.
 - ESP32 I/O is 3.3 V only; sensors run from 3.3 V. Do not assume 5 V.
@@ -33,7 +34,7 @@ Keep it simple and readable: this is for bench testing and noise characterisatio
 ## Firmware structure (port 1:1 from the Teensy code)
 `include/tof_sensors.h`: all settings as constants at the top:
 - `TOF_NUM_SENSORS = 5`
-- `TOF_CE_PINS[] = {D0, D1, D3, D8, D9}`. Use the XIAO `Dx` names from the
+- `TOF_CE_PINS[] = {D0, D1, D2, D3, D6}`. Use the XIAO `Dx` names from the
   board variant, not raw GPIO numbers, so the code matches the silkscreen.
 - `TOF_SDA_PIN = D4`, `TOF_SCL_PIN = D5` (new: the ESP32 takes explicit I2C pins)
 - `TOF_DEFAULT_ADDR = 0x29`, `TOF_BASE_ADDR = 0x30` (sensor i -> 0x30 + i)

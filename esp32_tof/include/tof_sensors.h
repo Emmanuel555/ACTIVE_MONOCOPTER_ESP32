@@ -9,8 +9,14 @@
 constexpr uint8_t TOF_NUM_SENSORS = 5;
 
 // SHUT (CE) pin per sensor, XIAO silkscreen names.
-// D2 skipped (strapping pin), D6/D7 kept free for UART to the Teensy.
-const uint8_t TOF_CE_PINS[TOF_NUM_SENSORS] = {D0, D1, D2, D8, D9};
+//                                            s0  s1  s2  s3  s4
+const uint8_t TOF_CE_PINS[TOF_NUM_SENSORS] = {D0, D1, D2, D3, D6};
+// previous: D2 skipped (strapping pin), D6/D7 kept free for UART to the Teensy.
+// const uint8_t TOF_CE_PINS[TOF_NUM_SENSORS] = {D0, D1, D2, D8, D9};
+
+// Servo PWM outputs
+const uint8_t SERVO1_PIN = D8;
+const uint8_t SERVO2_PIN = D7;
 
 // I2C pins (shared SDA/SCL rails)
 const uint8_t TOF_SDA_PIN = D4;
