@@ -25,11 +25,18 @@ void setup() {
 void loop() {
     //printReadings();
     //sendReadingsEspNow(true);   // true = also print the readings; false = send only
-    //Serial.printf("ESP32 MAC: %s\n", WiFi.macAddress().c_str());
-    //delay(10);
 
-    runServoSweep();
+    // print MAC continuously (once a second) so it can be copied into tof_macs.h
+    //Serial.printf("ESP32 MAC: %s\n", WiFi.macAddress().c_str());
+    //delay(1000);
+
+    //runServoSweep();
+    //writeBothServos(1300);   // constant 1300 us on both servos (test)
+
+    // alternate: 1000 us for 3 s, then 2000 us for 3 s
+    writeBothServos(1000, 3000);
+    writeBothServos(2000, 3000);
 }
 
 
-// 1C:DB:D4:5A:7D:BC
+// 1C:DB:D4:5B:5F:D8

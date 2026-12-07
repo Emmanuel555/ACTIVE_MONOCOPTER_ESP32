@@ -13,8 +13,9 @@ const int SERVO_HOLD_MS = 1000;  // time at each value
 // limited to SERVO_MIN_US..SERVO_MAX_US, and centres them at SERVO_MID_US.
 void initServos();
 
-// Writes the same pulse (us) to both servos, prints it, holds SERVO_HOLD_MS.
-void writeBothServos(int us);
+// Writes the same pulse (us) to both servos, prints it, then holds for
+// hold_ms (default SERVO_HOLD_MS).
+void writeBothServos(int us, int hold_ms = SERVO_HOLD_MS);
 
 // One full sweep of both servos: 1500 -> 2000 -> 1000 -> 1500 us.
 void runServoSweep();

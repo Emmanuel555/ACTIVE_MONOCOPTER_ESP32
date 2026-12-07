@@ -19,11 +19,11 @@ void initServos() {
     writeBothServos(SERVO_MID_US);   // start at centre / stop
 }
 
-void writeBothServos(int us) {
+void writeBothServos(int us, int hold_ms) {
     servo1.writeMicroseconds(us);
     servo2.writeMicroseconds(us);
     Serial.printf("servo pulse: %d us\n", us);
-    delay(SERVO_HOLD_MS);
+    delay(hold_ms);
 }
 
 void runServoSweep() {
