@@ -19,13 +19,25 @@ void setup() {
     initSensors();
     initTofEspNow();   // send readings to TOF_RECV_ESP32_MAC (tof_macs.h)
 
-    // servos disabled while reading the sensors
-    //initServos();
+    // servos on: driven by top_rail (D7) / bottom_rail (D8) from the receiving ESP32
+    initServos();   // starts both at 1500 us
 }
 
 void loop() {
     //printReadings();
     sendReadingsEspNow(true);   // true = also print the readings; false = send only
+
+    // top_rail (D7) / bottom_rail (D8) pulse widths from the receiving ESP32,
+    // used as received (only acts when a new command arrived)
+    int top_rail, bottom_rail;
+    if (getLatestCommand(top_rail, bottom_rail)) {
+        int d7_us = top_rail;
+        int d8_us = bottom_rail;
+        setServos(d8_us, d7_us);   // clamps to 1000-2000 us
+        Serial.printf("# cmd received: top_rail=%d bottom_rail=%d -> D7 %d us, D8 %d us\n",
+                      top_rail, bottom_rail, d7_us, d8_us);
+    }
+
     delay(10);
 
     // print MAC continuously (once a second) so it can be copied into tof_macs.h

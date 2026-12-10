@@ -26,6 +26,20 @@ void writeBothServos(int us, int hold_ms) {
     delay(hold_ms);
 }
 
+int setBothServos(int us) {
+    us = constrain(us, SERVO_MIN_US, SERVO_MAX_US);
+    servo1.writeMicroseconds(us);
+    servo2.writeMicroseconds(us);
+    return us;
+}
+
+void setServos(int &d8_us, int &d7_us) {
+    d8_us = constrain(d8_us, SERVO_MIN_US, SERVO_MAX_US);
+    d7_us = constrain(d7_us, SERVO_MIN_US, SERVO_MAX_US);
+    servo1.writeMicroseconds(d8_us);   // servo 1 = D8
+    servo2.writeMicroseconds(d7_us);   // servo 2 = D7
+}
+
 void runServoSweep() {
     for (int us = SERVO_MID_US + SERVO_STEP_US; us <= SERVO_MAX_US; us += SERVO_STEP_US) {
         writeBothServos(us);
